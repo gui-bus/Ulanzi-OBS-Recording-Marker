@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OBS recording markers</title>
+  <style>
+    body { background: #202124; color: #eee; font: 13px Arial, sans-serif; padding: 14px; margin: 0; }
+    h3 { margin: 0 0 8px; }
+    label { display: block; margin: 12px 0 5px; font-weight: 600; }
+    input, select, button { box-sizing: border-box; width: 100%; padding: 8px; background: #303238; color: #fff; border: 1px solid #555; border-radius: 5px; font-size: 13px; }
+    button { margin-top: 12px; cursor: pointer; background: #335eb1; border-color: #335eb1; font-weight: 600; }
+    button.secondary { background: #3a3d45; border-color: #555; font-weight: 400; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row input { flex: 1; }
+    .row button { width: auto; margin-top: 0; white-space: nowrap; }
+    .presets { display: flex; gap: 6px; margin-top: 6px; }
+    .presets button { margin-top: 0; padding: 5px 8px; font-size: 12px; }
+    p { line-height: 1.45; color: #b9bec9; margin: 8px 0; }
+    .meta { font-size: 12px; color: #9aa0ad; word-break: break-all; }
+    #notice { color: #91d4a4; min-height: 18px; }
+    #notice.error { color: #f28b82; }
+  </style>
+</head>
+<body>
+  <h3 data-i18n="title">OBS recording markers</h3>
+  <p data-i18n="instructions">In OBS: Tools → WebSocket Server Settings. Enable the server and enter the connection details below.</p>
+
+  <form id="settings">
+    <label for="language" data-i18n="language">Language</label>
+    <select id="language" name="language">
+      <option value="en">English</option>
+      <option value="pt-BR">Português (Brasil)</option>
+    </select>
+
+    <label for="host" data-i18n="host">OBS address</label>
+    <input id="host" name="host" value="127.0.0.1" required placeholder="127.0.0.1">
+
+    <label for="port" data-i18n="port">Port</label>
+    <input id="port" name="port" type="number" min="1" max="65535" value="4455" required>
+
+    <label for="password" data-i18n="password">WebSocket password</label>
+    <input id="password" name="password" type="password" autocomplete="off">
+
+    <label for="label" data-i18n="label">Marker label</label>
+    <input id="label" name="label" maxlength="80" data-i18n-placeholder="labelPlaceholder" placeholder="e.g. Review, Mistake, Highlight">
+    <div class="presets">
+      <button type="button" class="secondary preset-btn" data-preset="presetReview" data-i18n="presetReview">Review</button>
+      <button type="button" class="secondary preset-btn" data-preset="presetMistake" data-i18n="presetMistake">Mistake</button>
+      <button type="button" class="secondary preset-btn" data-preset="presetHighlight" data-i18n="presetHighlight">Highlight</button>
+    </div>
+
+    <label for="outputFolder" data-i18n="outputFolder">Output folder</label>
+    <div class="row">
+      <input id="outputFolder" name="outputFolder" data-i18n-placeholder="outputFolderPlaceholder" placeholder="Default: Documents/OBS Recording Markers">
+      <button type="button" id="chooseFolder" class="secondary" data-i18n="chooseFolder">Choose folder</button>
+    </div>
+    <p class="meta"><span data-i18n="effectiveFolder">Effective output folder</span>: <span id="effectiveFolderValue">—</span></p>
+
+    <button type="submit" data-i18n="save">Save and connect</button>
+    <button type="button" id="openFolder" class="secondary" data-i18n="openFolder">Open output folder</button>
+    <p id="notice" role="status"></p>
+  </form>
+
+  <p class="meta" id="obsStatus"></p>
+  <p data-i18n="privacy">The password is stored in Ulanzi Studio’s local settings and is never written to marker files or logs. Pressing this key only records timestamps and never controls OBS.</p>
+
+  <script src="../libs/js/constants.js"></script>
+  <script src="../libs/js/eventEmitter.js"></script>
+  <script src="../libs/js/timers.js"></script>
+  <script src="../libs/js/utils.js"></script>
+  <script src="../libs/js/ulanziApi.js"></script>
+  <script src="i18n.js"></script>
+  <script src="inspector.js"></script>
+</body>
+</html>
