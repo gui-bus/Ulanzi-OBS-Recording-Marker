@@ -1,6 +1,6 @@
 # OBS Recording Markers for Ulanzi
 
-![OBS Recording Markers for Ulanzi project cover](docs/images/obs-recording-markers-cover.png)
+![OBS Recording Markers for Ulanzi project cover](docs/images/obs-recording-markers-cover.jpg)
 
 [English](README.md) | [Portuguese](README.pt-BR.md)
 
