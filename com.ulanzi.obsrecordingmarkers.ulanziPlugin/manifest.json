@@ -1,0 +1,55 @@
+{
+  "Author": "OBS Recording Markers",
+  "Name": "OBS Recording Markers",
+  "Description": "Mark OBS Studio recording timestamps for video editing with persistent JSONL and Markdown logs.",
+  "Icon": "resources/icon.svg",
+  "Version": "1.0.0",
+  "Category": "OBS Recording Markers",
+  "CategoryIcon": "resources/icon.svg",
+  "UUID": "com.ulanzi.ulanzistudio.obsrecordingmarkers",
+  "Type": "JavaScript",
+  "CodePath": "plugin/app.js",
+  "Actions": [
+    {
+      "Name": "Mark moment",
+      "UUID": "com.ulanzi.ulanzistudio.obsrecordingmarkers.mark",
+      "Icon": "resources/icon.svg",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "Tooltip": "Record the current OBS recording timestamp to a marker list",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Idle",
+          "Image": "resources/icon.svg"
+        },
+        {
+          "Name": "Saved",
+          "Image": "resources/icon-saved.svg"
+        },
+        {
+          "Name": "Error",
+          "Image": "resources/icon-error.svg"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": []
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.11"
+    }
+  ],
+  "Software": {
+    "MinVersion": "3.0.11"
+  }
+}

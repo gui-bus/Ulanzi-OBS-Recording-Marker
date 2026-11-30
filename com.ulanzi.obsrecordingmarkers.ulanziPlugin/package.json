@@ -1,0 +1,12 @@
+{
+  "name": "com.ulanzi.obsrecordingmarkers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ulanzi Studio Node.js plugin to mark OBS Studio recording timestamps for video editing.",
+  "main": "plugin/app.js",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
