@@ -1,0 +1,10 @@
+{
+  "name": "obs-recording-markers-ulanzi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-markers.ps1"
+  },
+  "license": "Apache-2.0"
+}
